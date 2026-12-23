@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+     <DefineConstants Condition="'$(Portable)' == 'true'">$(DefineConstants);PORTABLE</DefineConstants>
+    <AssemblyName>RemnantPriceCheck</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Nullable>annotations</Nullable><LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Remove="RemnantPriceCheck\App.xaml" />
+    <ApplicationDefinition Include="RemnantPriceCheck\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="RemnantPriceCheck.Ui\CalibrationWindow.xaml" />
+    <Page Remove="RemnantPriceCheck.Ui\DemoPanelWindow.xaml" />
+    <Page Remove="RemnantPriceCheck.Ui\OverlayWindow.xaml" />
+    <Page Remove="RemnantPriceCheck\MainWindow.xaml" />
+    <Page Include="RemnantPriceCheck.Ui\CalibrationWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/calibrationwindow.xaml" />
+    <Page Include="RemnantPriceCheck.Ui\DemoPanelWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/demopanelwindow.xaml" />
+    <Page Include="RemnantPriceCheck.Ui\OverlayWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/overlaywindow.xaml" />
+    <Page Include="RemnantPriceCheck\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+  </ItemGroup>
+  <ItemGroup><Resource Include="divine.png" /><Resource Include="exalted.png" /></ItemGroup>
+</Project>
+
+

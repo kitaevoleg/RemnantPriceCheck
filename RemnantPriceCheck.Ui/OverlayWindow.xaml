@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="RemnantPriceCheck.Ui.OverlayWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" WindowStyle="None" AllowsTransparency="True" Background="#00FFFFFF" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="False" Focusable="False" IsHitTestVisible="False" xmlns:ui="clr-namespace:RemnantPriceCheck.Ui;assembly=RemnantPriceCheck">
+  <Canvas Name="RootCanvas" IsHitTestVisible="False" />
+</Window>

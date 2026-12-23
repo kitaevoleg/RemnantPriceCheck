@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/RemnantPriceCheck/RemnantPriceCheck.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/RemnantPriceCheck.Tests/RemnantPriceCheck.Tests.csproj" />
-  </Folder>
-</Solution>

@@ -1,0 +1,33 @@
+<Window x:Class="RemnantPriceCheck.Ui.CalibrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        Cursor="Cross" Focusable="True">
+    <Grid x:Name="RootGrid">
+        <Border x:Name="PreviewBox" BorderBrush="#FF50FF50" BorderThickness="2" CornerRadius="2"
+                Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
+            <Border.Background>
+                <SolidColorBrush Color="#3050FF50" />
+            </Border.Background>
+        </Border>
+
+        <Border x:Name="SizeTag" Background="#E0101010" CornerRadius="3" Padding="6,2"
+                Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
+            <TextBlock x:Name="SizeText" Foreground="#FF50FF50" FontSize="13" FontFamily="Consolas" />
+        </Border>
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0">
+            <Border Background="#F0202020" BorderBrush="#FF50FF50" BorderThickness="1" CornerRadius="6" Padding="18,12">
+                <StackPanel>
+                    <TextBlock Foreground="White" FontSize="16" FontWeight="Bold"
+                               Text="Выдели рамкой список наград в окне Remnant" HorizontalAlignment="Center" />
+                    <TextBlock Foreground="#CCCCCC" FontSize="13" TextWrapping="Wrap" Width="560" TextAlignment="Center" Margin="0,6,0,0"
+                               Text="Захвати строки целиком, включая иконки слева (если сдвиг колонки иконок = 30%). Нажми внутри рамки и тащи, чтобы подвинуть её. Двойной клик или ENTER — готово, ESC — отмена." />
+                    <TextBlock x:Name="HintText" Foreground="#FF50FF50" FontSize="13" FontFamily="Consolas"
+                               HorizontalAlignment="Center" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>

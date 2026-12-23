@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace>RemnantPriceCheck</RootNamespace>
+    <AssemblyName>RemnantPriceCheck</AssemblyName>
+    <Version>1.0.0</Version>
+    <AssemblyTitle>Remnant Price Check (PoE2)</AssemblyTitle>
+    <Description>Screen overlay that OCRs the Expedition Remnant reward list and shows live poe.ninja prices.</Description>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RemnantPriceCheck.Tests" />
+  </ItemGroup>
+
+</Project>

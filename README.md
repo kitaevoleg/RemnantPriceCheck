@@ -1,109 +1,117 @@
-﻿# Remnant Price Check для Path of Exile 2
+# Remnant Price Check for Path of Exile 2
 
-## Что нового в v1.2.0 по сравнению с v1.1.0
+Compare **Runeshape Combinations** rewards by stack value or check **Island Rumours** before spending an Expedition Logbook. The overlay uses Windows OCR to read the game screen. Clicks pass through to the game. The app does not read game memory, send keystrokes or select rewards.
 
-- Добавлен модуль **Rumours** для английского интерфейса PoE2. Он автоматически читает слухи в Атласе и показывает ранг, карту и награды.
-- Справочник содержит 20 островов с поиском и фильтрами. Программа запоминает находки, считает повторы и подсказывает, стоит ли расходовать журнал экспедиции.
-- Для рукописных строк используется несколько проходов OCR. Включите Rumours в настройках и нажимайте **F7** при переходе к новой области.
+[Download the latest release](https://github.com/kitaevoleg/RemnantPriceCheck/releases/latest) · [Price setup](#set-up-remnant-prices) · [Island guide](#check-island-rumours) · [Hotkeys](#hotkeys) · [Troubleshooting](#troubleshooting)
 
-## О программе
+**New in v1.2.0** — Rumours adds automatic Atlas scanning, a searchable guide to 20 islands and recommendations based on the islands you have found in the current area.
 
-**Какую награду выбрать в окне Runeshape Combinations?** Remnant Price Check показывает ориентировочную стоимость каждой распознанной награды прямо рядом со списком. Зелёным выделяется самая дорогая строка с учётом количества, серым — остальные. Выбор остаётся за игроком.
+## Download and install
 
-[Скачать последнюю версию](https://github.com/kitaevoleg/RemnantPriceCheck/releases/latest) · [Первый запуск](#первый-запуск) · [Если цены не появились](#если-цены-не-появились)
+Both builds run on **Windows x64** and include .NET. Choose one.
 
-Программа распознаёт текст на экране с помощью Windows OCR и сопоставляет названия с ценами [poe.ninja](https://poe.ninja/poe2). Оверлей пропускает клики в игру. Программа не нажимает клавиши за игрока, не выбирает награды и не читает память игры.
-
-## Что скачать
-
-Обе сборки предназначены для **Windows x64** и уже содержат .NET. Выберите одну:
-
-| Версия | Как запустить | Где сохраняются настройки |
+| Download | How to start | Settings and data |
 | --- | --- | --- |
-| [Один EXE](https://github.com/kitaevoleg/RemnantPriceCheck/releases/latest/download/RemnantPriceCheck.exe) | Скачайте и запустите `RemnantPriceCheck.exe`. | `%LOCALAPPDATA%\RemnantPriceCheck` |
-| [Portable ZIP](https://github.com/kitaevoleg/RemnantPriceCheck/releases/latest/download/RemnantPriceCheck-Portable-win-x64.zip) | Распакуйте **весь архив** в папку с правом записи. Запустите `Portable\RemnantPriceCheck.exe`. | Папка `Data` рядом с EXE |
+| [Single EXE](https://github.com/kitaevoleg/RemnantPriceCheck/releases/latest/download/RemnantPriceCheck.exe) | Run `RemnantPriceCheck.exe`. | `%LOCALAPPDATA%\RemnantPriceCheck` |
+| [Portable ZIP](https://github.com/kitaevoleg/RemnantPriceCheck/releases/latest/download/RemnantPriceCheck-Portable-win-x64.zip) | Extract the **entire archive** to a writable folder and run `Portable\RemnantPriceCheck.exe`. | The `Data` folder next to the executable |
 
-**Source code** на странице релиза — исходники для сборки, а не готовая программа. При обновлении Portable сохраните папку `Data`, если хотите перенести настройки и ручные цены.
+Keep your `Data` folder when upgrading Portable. The **Source code** archives on GitHub are for building the app yourself.
 
-## Первый запуск
+- Set PoE2 to **Windowed** or **Windowed Fullscreen**. Exclusive fullscreen can produce a black capture.
+- Install Windows OCR for the language used in the game. The app log lists available languages. English works best for matching the English price database. Rumours requires English game text and English OCR.
+- The **app interface is in Russian**. This guide pairs English instructions with the labels you will see. The language selector controls OCR only.
 
-1. В настройках графики PoE2 выберите оконный режим или полноэкранный оконный режим. В эксклюзивном полноэкранном режиме захват экрана может возвращать чёрное изображение.
-2. Запустите программу. Выберите **свою лигу** и язык текста в игре. Дождитесь сообщения о количестве загруженных цен. Для загрузки нужен интернет.
-3. Откройте в игре окно выбора наград и нажмите **F4**. На мониторе игры появится затемнение.
-4. Обведите **весь список наград**: от левого края значков рун до правого края названий. Захватите верхнюю и нижнюю строки целиком. Не включайте соседний инвентарь, чат и большую часть игрового мира.
-5. Если нужно, перетащите рамку за середину. Нажмите **Enter** или дважды щёлкните мышью для сохранения. **Esc** отменяет изменения.
-6. Вернитесь в игру. Сканирование запускается автоматически. В следующий раз достаточно открыть окно наград в том же месте.
+## Set up Remnant prices
 
-> **Важно:** оставьте значки рун внутри рамки. По ним программа отличает одиночную награду от обычной добычи на земле. Настройка «Пропуск иконок слева» обрезает изображение только для чтения текста. Начните с **30%** и проверьте через **F3**, что видны количество и начало названия.
+1. Select your league (**Лига**) and game text language. Wait for the app to show how many prices it loaded from [poe.ninja](https://poe.ninja/poe2). This step requires internet access.
+2. Open **Runeshape Combinations** in the game and press **F4**. The game monitor will dim.
+3. Draw a rectangle around the entire reward list, including the rune icons on the left, the full item names and both outer rows. Keep chat and inventory outside the rectangle.
+4. Drag the middle of the rectangle to adjust it. Press **Enter** or double-click to save. **Esc** cancels.
+5. Return to the game. Scanning starts automatically and reuses the saved area next time.
 
-Для распознавания нужен компонент OCR соответствующего языка Windows. Доступные языки указаны в журнале программы. Выбор русского OCR не переводит английские названия из базы цен: если совпадений мало, попробуйте английский интерфейс игры и **English (en-US)**.
+Keep the rune icons **inside** the selection. They help the app identify a single reward. The **left crop** setting (Пропуск иконок слева) only changes what OCR reads. Start at **30%** and press **F3** to check that the quantity and the start of each name are visible.
 
-## Rumours — рейтинг островов в Атласе
+### Read the price badges
 
-1. Включите «Rumours · рейтинг слухов в Атласе» в главном окне. При первом запуске опция выключена.
-2. Используйте английский интерфейс игры и английский Windows OCR. Оставьте сканирование включённым (F5). Для слухов калибровка F4 не нужна.
-3. Перейдите в игру и откройте в Атласе панель Island Rumours. Рядом появится список в порядке строк игры. В каждой записи указаны оценка, название слуха, карта и модификаторы. Знак «?» означает, что название не удалось сопоставить со справочником.
-
-### Как исследовать область
-
-После обнаружения Атласа программа сначала читает цветной фрагмент вокруг курсора с увеличением до 2×. Если подсказка не найдена, проверяет окно игры целиком. Когда видны Island Rumours и Requires или Consumes, программа вырезает три полосы, усиливает контраст и распознаёт каждую отдельно. При сомнениях она повторяет чтение строки в цвете с увеличением до 2× и 3×. Для сильно искажённых слов сравниваются похожие начертания букв и отрыв первого кандидата от второго. Слабое совпадение требует подтверждения другим проходом. Знак «?» указывает на неуверенное распознавание.
-
-1. Нажмите **F7** перед исследованием новой области. Если клавиша занята, используйте кнопку «Новая область». Программа не различает соседние области автоматически. При переходе без сброса результаты смешаются.
-2. Удерживайте курсор над областью до появления рекомендации. Список подтверждается двумя чтениями OCR. Неизвестные строки повторно распознаются с увеличением. Переместите предмет в инвентаре, чтобы обновить слухи, и наведите курсор снова. Внизу «Ранее в области» перечислены острова из предыдущих чтений, которых сейчас нет в подсказке. Счётчик «Всего» и рекомендация учитывают историю до сброса F7.
-3. Счётчик «Без новых» увеличивается при смене подтверждённого списка или после исчезновения и повторного появления подсказки, если все строки распознаны и новых островов нет. Неподвижная подсказка не увеличивает счётчик. Для повторного учёта того же списка дождитесь, пока оверлей исчезнет.
-4. При распознавании названия открытой карты выводится отдельная карточка. История области сохраняется в памяти до F7, отключения модуля, успешного обновления справочника или выхода.
-
-**Открыть** предлагается при наличии острова A+ или S либо выше, а также при четырёх и более экспедициях. **Пропустить** предлагается после повторного подтверждения одного и того же полного списка из одного или двух известных островов без более ценных находок. Иначе программа предлагает **сканировать ещё**. Ошибки OCR могут менять рекомендацию. Решение о расходовании журнала остаётся за игроком.
-
-«Справочник островов» показывает 20 островов с фильтрами по типу и поиском по карте, слуху или награде. Соответствия и правила оценки основаны на [PoE2 Rumours](https://github.com/romabeorn/poe2-rumours). Ранги субъективны и не зависят от лиги. Кнопка «Обновить Rumours» загружает [таблицу сообщества](https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/edit#gid=0) в `rumours.csv` в папке данных. Для совместимых записей обновляются ранги. При расхождениях в названиях и для вручную уточнённых островов приоритет у встроенного справочника. При ошибке сохраняются прежние оценки.
-
-Модуль работает только при активном окне PoE2. Примерно раз в секунду он проверяет верхнюю центральную часть окна на WORLD или ATLAS. При совпадении локально распознаёт всё окно игры и ищет строки между Island Rumours либо Uncharted Waters и Consumes, Requires либо Expedition Logbook. Если подсказок нет, проверьте видимость заголовков и нижней части панели. F3, F4, F6 и демо относятся к наградам Remnant. Общая строка состояния сканера описывает Remnant, поэтому сообщение о необходимости калибровки не мешает Rumours.
-
-Механика основана на [PoeAncientsPriceHelper](https://github.com/pedro-quiterio/PoeAncientsPriceHelper/releases). Реализация находится в `RemnantPriceCheck.Scanning/Rumours.cs`, `RemnantPriceCheck/MainWindow.Rumours.cs` и `RemnantPriceCheck.Ui/OverlayWindow.Rumours.cs`.
-
-## Как читать ценники
-
-| Обозначение | Значение |
+| Indicator | Meaning |
 | --- | --- |
-| <img src="./exalted.png" width="24" alt="Exalted Orb"> **ex** | Цена в Exalted Orb. |
-| <img src="./divine.png" width="24" alt="Divine Orb"> **div** | Цена в Divine Orb. Если стоимость строки достигает 1 div, она показывается в этой валюте. |
-| 🟢 Зелёный ценник | Самая дорогая из строк, для которых найдена цена. При равенстве выделяется одна строка. |
-| ⚪ Серый ценник | Другой распознанный вариант с известной ценой. |
-| **Σ** | Сумма оценённых строк в двух валютах. Это два представления одной суммы, их не нужно складывать. |
-| **1 div = … ex** | Курс обмена для выбранной лиги, если он доступен. |
+| <img src="./exalted.png" width="24" alt="Exalted Orb"> **ex** | Value in Exalted Orbs. |
+| <img src="./divine.png" width="24" alt="Divine Orb"> **div** | Stacks worth at least one Divine Orb are shown in div when the conversion is available. |
+| Green badge | The highest known stack value. One row wins a tie. |
+| Grey badge | Another reward with a known price. |
+| **Σ** | Total value of all priced rows, shown in two currencies. Both figures represent the same total. |
+| **1 div = … ex** | Exchange rate for your league, when available. |
 
-**Пример расчёта.** Если один Chaos Orb стоит 12 ex, строка `10x Chaos Orb` оценивается в 120 ex. Если рядом есть руна за 95 ex, зелёным будет выделена стопка Chaos Orb. Сумма составит 215 ex, но если выбрать можно только одну награду, это **не** сумма, которую вы получите.
+If one Chaos Orb is worth 12 ex, a stack of 10 is worth 120 ex. It beats a rune worth 95 ex. The total is 215 ex, but if you can pick only one reward, you receive only the selected item or stack.
 
-Цены ориентировочные, а не гарантированные предложения покупателей. Строка без ценника не обязательно стоит ноль: программа могла не распознать название, не найти цену или пропустить строку. Перед выбором дорогой награды проверьте множитель и название.
+Prices are estimates. A missing badge can mean a missed line, an unmatched name or an unavailable price. Double-check the item name and quantity before choosing a valuable reward.
 
-## Горячие клавиши
+## Check Island Rumours
 
-| Клавиша | Действие |
+1. Enable the **Rumours** checkbox in the main window. It is off by default. Keep scanning on with **F5**. Rumours works without F4 calibration or live prices.
+2. Press **F7** when starting a **new area**. The app cannot detect when you switch areas. Without a reset, earlier finds will count towards the next recommendation.
+3. Open the Atlas and hover over **Uncharted Waters**. Keep the tooltip visible until the app confirms the list across two readings.
+4. Move an item in your inventory to reshuffle the rumours, then hover over the same area again. Repeat to discover more islands.
+
+### Read the island overlay
+
+Each row shows a tier, rumour, map and reward. A **?** means the app could not identify the rumour confidently. Island tiers are community estimates and do not depend on league prices.
+
+| On screen | Meaning |
 | --- | --- |
-| **F3** | Включить или выключить отладку: границы области и текст, который видит OCR. |
-| **F4** | Выбрать область сканирования заново. |
-| **F5** | Остановить или запустить сканирование. |
-| **F6** | Скрыть ценники до закрытия текущего окна наград. Чтобы вернуть их, закройте и снова откройте список. |
+| Проверка… | Checking the current reading. Keep the tooltip visible. |
+| Открыть | **Open** — at least one island ranks A+ or higher, or the area contains at least four Expedition islands. |
+| Сканировать ещё | **Keep scanning** — the current findings do not support a decision yet. |
+| Пропустить | **Skip** — the same short list of one or two known islands was confirmed again without meeting the opening criteria. |
+| Всего / Экспедиций | Total islands found in this area / Expedition islands found. |
+| Без новых | Consecutive complete scans that added no new islands. A stationary tooltip does not increase the count. |
+| Ранее в области | Islands found earlier in this area that are absent from the current tooltip. They still count towards the recommendation. |
 
-Если клавиша занята другой программой, используйте соответствующую кнопку в главном окне.
+To count the same list again, wait for the overlay to disappear before hovering again. A new find resets the repeat counter. Hovering over an identified open map shows its own card. The area history stays in memory until you press **F7**, disable Rumours, successfully refresh its ratings or exit the app. OCR can miss an island, so check the tooltip before spending a logbook.
 
-## Настройки
+### Browse and update ratings
 
-- **Шрифт ценников** — от 10 до 30, по умолчанию 16. Значки Divine Orb и Exalted Orb можно отключить общей галочкой.
-- **Отступ цен от края** перемещает ценники по горизонтали. Если справа не хватает места, включите отрисовку внутри правого края области.
-- **Показывать найденное название предмета** помогает проверить, с какой записью из базы программа сопоставила текст.
-- **Сканировать только когда окно Path of Exile 2 активно** — по умолчанию включено. При переходе в другую программу сканирование приостанавливается.
-- **Следовать за окном игры** — перемещает область вместе с игрой, если при калибровке рамка была привязана к игровому окну.
-- **Считать число в скобках количеством** — по умолчанию выключено. Для обычного `10x` включать не нужно. Уровень камня не должен умножать его стоимость.
-- **Тестовое окно Remnant (демо)** позволяет проверить оверлей без игры. Демо меняет область сканирования и отключает проверку фокуса. После теста верните нужную настройку фокуса и повторите **F4** в игре.
+Open **Island guide** (Справочник островов) to search by map, rumour or reward. Filter by Expedition, boss or unique map. The built-in guide works offline.
 
-## Цены и ручные поправки
+**Update Rumours** (Обновить Rumours) downloads the [community spreadsheet](https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/edit#gid=0) as `rumours.csv` in the data folder. Matching entries can receive updated ratings. Built-in corrections take priority when names differ or a mapping needs manual correction. A failed refresh leaves the previous ratings in place.
 
-Программа запрашивает цены при запуске и затем каждые **30 минут**. При ошибке или неполной загрузке повторяет запрос через **30 секунд**. Кнопка **«Обновить цены»** запускает запрос сразу. При смене лиги старые цены сбрасываются.
+### How scanning works
 
-Категории: Currency, Runes, Expedition, Verisium, UncutGems, Essences, SoulCores, Ritual, Idols, Fragments, Breach и Delirium.
+While PoE2 is active, the app checks for **WORLD** or **ATLAS** near the top centre of the game window about once a second. It first reads a colour capture near the cursor at up to 2× magnification, then checks the full game window if needed. OCR runs locally.
 
-Чтобы задать собственную стоимость, нажмите **custom_prices.json**, замените содержимое файла по образцу, сохраните его и нажмите **«Обновить цены»**. Ниже условные цены за одну штуку, не текущие котировки:
+The scanner uses **Island Rumours** and **Requires** or **Consumes** to locate three strips of handwriting. It can estimate the header position from the introductory text if the pale title is hard to read. It boosts contrast, retries difficult rows in colour at up to 3× and compares likely names. Weak matches need a second reading.
+
+The Rumours feature draws on [PoeAncientsPriceHelper](https://github.com/pedro-quiterio/PoeAncientsPriceHelper) and [PoE2 Rumours](https://github.com/romabeorn/poe2-rumours) for panel detection, handwriting recognition, island mappings and area recommendations.
+
+## Hotkeys
+
+| Key | Button | Action |
+| --- | --- | --- |
+| **F3** | Отладка | Toggle Remnant scan boundaries and OCR text. |
+| **F4** | Калибровать | Select the Remnant reward area. |
+| **F5** | Старт / Стоп | Start or stop scanning for both features. |
+| **F6** | Скрыть | Hide Remnant badges until you close and reopen the reward list. |
+| **F7** | Новая область | Clear Rumours history for a new area while Rumours is enabled. |
+
+If another application uses a hotkey, use the corresponding button in the main window.
+
+## Settings
+
+- **Badge size and icons** — choose a font size from 10 to 30 (default 16). Toggle both currency icons together.
+- **Horizontal offset** — move badges sideways. If space is tight, draw them inside the right edge of the selection.
+- **Show matched names** (Показывать найденное название предмета) — check which database entry matched each line.
+- **Game focus** — Remnant scanning pauses when you switch away by default. Rumours always requires the game to be active.
+- **Follow the game window** — move the selection with the game if calibration attached it to the game window.
+- **Count trailing numbers in parentheses** — off by default to avoid treating gem levels as quantities. Ordinary multipliers such as `10x` work without this option.
+- **Demo** (Тестовое окно Remnant) — test the price overlay without the game. The demo changes the scan area and disables the focus check. Restore your focus preference and recalibrate with **F4** afterwards.
+
+## Prices and overrides
+
+The app requests prices at startup and every **30 minutes**. Failed or incomplete requests retry after **30 seconds**. Use **Refresh prices** (Обновить цены) for an immediate update. Changing leagues clears the previous league's prices.
+
+The 12 categories are Currency, Runes, Expedition, Verisium, UncutGems, Essences, SoulCores, Ritual, Idols, Fragments, Breach and Delirium.
+
+To set your own prices, click **custom_prices.json**, edit the file, save it and refresh prices. These sample amounts are per item.
 
 ```json
 {
@@ -113,26 +121,30 @@
 }
 ```
 
-Число без названия валюты означает ex. Для дробей используйте точку. Вторую валюту программа рассчитает при наличии курса. Ручные значения заменяют рыночные после загрузки и действуют **для всех лиг**. Чтобы вернуть рыночные цены, удалите нужную запись или оставьте `{}` и обновите цены.
+A plain number means ex. Use a decimal point. The app converts currencies when a rate is available. Overrides apply to **all leagues** after market prices load. Remove an entry or save `{}` and refresh to restore market prices.
 
-## Если цены не появились
+## Troubleshooting
 
-| Симптом | Что проверить |
+| Problem | What to check |
 | --- | --- |
-| Сканирование на паузе | Вернитесь в окно игры. Если сканирование остановлено, нажмите F5. |
-| Видно «Ожидание окна выбора наград» | Повторите F4. В рамку должны попасть светлые строки, разделители и руны слева. Для одиночной награды важны также множитель и расположение текста. |
-| Пропущен предмет или неверно прочитано количество | Включите F3. Если пропало начало строки, уменьшите пропуск слева. Если OCR читает значки как буквы, немного увеличьте его. |
-| Цены не совпадают с рынком | Проверьте лигу, время обновления, найденное название и ручные поправки. |
-| Ценники сместились после смены монитора, разрешения или масштаба | Заново выделите область через F4 и проверьте отступ. |
-| Нет цен над предметами на земле | Это ожидаемо. Фильтр рассчитан на окно выбора наград, а не на весь игровой мир. |
+| Scanning is paused | Return to PoE2. If scanning is stopped, press F5. |
+| Waiting for rewards (Ожидание окна выбора наград) | Press F4 and include the pale rows, separators and rune icons. Single rewards also need a visible multiplier in the expected position. |
+| Missing item or wrong quantity | Press F3. Reduce the left crop if the first characters are missing. Increase it if icons appear as letters. |
+| Unexpected price | Check your league, last refresh, matched item and custom overrides. |
+| Badges moved after a display change | Recalibrate with F4 and check the horizontal offset. |
+| No badges on ground loot | The scanner only prices the reward selection panel. |
+| Rumours is missing | Check English OCR, the Rumours checkbox and game focus. Keep the Atlas title and tooltip footer visible. The calibration message applies only to Remnant prices. |
+| Extra islands in the total | Check the earlier finds section. Press F7 when moving to another area. |
 
-По кнопке **«Открыть папку данных»** доступны настройки `config.json`, журнал `activity.log` и ручные цены `custom_prices.json`. Кнопка **«Снимок OCR в PNG»** сохраняет подготовленную для распознавания область в `debug_ocr.png`. Перед отправкой снимка проверьте, не попали ли в него чат или другие личные данные.
+**Open data folder** (Открыть папку данных) opens the folder containing `config.json`, `activity.log` and `custom_prices.json`. **Save OCR image** (Снимок OCR в PNG) writes the prepared Remnant region to `debug_ocr.png`. Check for chat or other personal information before sharing a screenshot.
 
-## Сборка из исходников
+## Build and test
 
-На Windows x64 установите .NET SDK 10 и запустите [build.cmd](./build.cmd) из корня репозитория. Скрипт собирает обе автономные версии в соседней с репозиторием папке `Distribution`:
+On Windows x64, install the .NET 10 SDK and run [build.cmd](./build.cmd) from the repository root. It publishes two self-contained builds next to the repository.
 
-- `..\Distribution\EXE\RemnantPriceCheck.exe` — однофайловая сборка;
-- `..\Distribution\Portable\` — переносная сборка. Для раздачи архивируйте папку целиком **до первого запуска**, чтобы не включить личные данные.
+- `..\Distribution\EXE\RemnantPriceCheck.exe` — single executable.
+- `..\Distribution\Portable\` — zip the entire folder before the first launch to avoid distributing personal data.
 
-Основные части проекта: [захват экрана и поиск панели](./RemnantPriceCheck.Capture/), [Windows OCR](./RemnantPriceCheck.Ocr/), [разбор строк и цены](./RemnantPriceCheck.Pricing/), [цикл сканирования](./RemnantPriceCheck.Scanning/), [калибровка и оверлей](./RemnantPriceCheck.Ui/).
+Run the tests from the repository root with `dotnet run --project Tests`. Add `-- --ocr` to include Windows OCR tests with English OCR installed.
+
+Explore the [capture code](./RemnantPriceCheck.Capture/), [Windows OCR integration](./RemnantPriceCheck.Ocr/), [price matching](./RemnantPriceCheck.Pricing/), [scanning and island history](./RemnantPriceCheck.Scanning/) and [overlay UI](./RemnantPriceCheck.Ui/).

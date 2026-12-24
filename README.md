@@ -4,7 +4,14 @@ Compare **Runeshape Combinations** rewards by stack value or check **Island Rumo
 
 [Download the latest release](https://github.com/kitaevoleg/RemnantPriceCheck/releases/latest) · [Price setup](#set-up-remnant-prices) · [Island guide](#check-island-rumours) · [Hotkeys](#hotkeys) · [Troubleshooting](#troubleshooting)
 
-**New in v1.2.0** — Rumours adds automatic Atlas scanning, a searchable guide to 20 islands and recommendations based on the islands you have found in the current area.
+**New in v1.3.0** — The redesigned settings window groups controls into four tabs. Preview badge size, currency icons and item names without launching the game. The scan status and F4–F6 controls stay visible across tabs.
+
+| Tab | What you can do |
+| --- | --- |
+| General (Основные) | Choose your league and OCR language, refresh prices and configure scanning. |
+| Overlay (Оверлей) | Preview a sample badge, adjust its placement and set the left crop for OCR. |
+| Rumours | Enable Atlas scanning, browse the 20-island guide and reset area history. |
+| Tools (Инструменты) | Open the demo, debug OCR, edit custom prices and view the log. |
 
 ## Download and install
 
@@ -48,7 +55,7 @@ Prices are estimates. A missing badge can mean a missed line, an unmatched name 
 
 ## Check Island Rumours
 
-1. Enable the **Rumours** checkbox in the main window. It is off by default. Keep scanning on with **F5**. Rumours works without F4 calibration or live prices.
+1. Open the **Rumours** tab and turn on **Показывать рейтинг островов в Атласе** (Show island ratings in the Atlas). It is off by default. Keep scanning on with **F5**. Rumours works without F4 calibration or live prices.
 2. Press **F7** when starting a **new area**. The app cannot detect when you switch areas. Without a reset, earlier finds will count towards the next recommendation.
 3. Open the Atlas and hover over **Uncharted Waters**. Keep the tooltip visible until the app confirms the list across two readings.
 4. Move an item in your inventory to reshuffle the rumours, then hover over the same area again. Repeat to discover more islands.

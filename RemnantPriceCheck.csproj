@@ -1,8 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
      <DefineConstants Condition="'$(Portable)' == 'true'">$(DefineConstants);PORTABLE</DefineConstants>
     <AssemblyName>RemnantPriceCheck</AssemblyName>
-    <Version>1.2.0</Version>
+    <Version>1.3.0</Version>
     <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**</DefaultItemExcludes>
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <OutputType>WinExe</OutputType>

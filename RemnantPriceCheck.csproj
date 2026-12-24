@@ -2,6 +2,8 @@
   <PropertyGroup>
      <DefineConstants Condition="'$(Portable)' == 'true'">$(DefineConstants);PORTABLE</DefineConstants>
     <AssemblyName>RemnantPriceCheck</AssemblyName>
+    <Version>1.2.0</Version>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**</DefaultItemExcludes>
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <OutputType>WinExe</OutputType>
     <UseWPF>True</UseWPF>
@@ -17,6 +19,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="rumours.csv" LogicalName="rumours.csv" />
     <ApplicationDefinition Remove="RemnantPriceCheck\App.xaml" />
     <ApplicationDefinition Include="RemnantPriceCheck\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
     <Page Remove="RemnantPriceCheck.Ui\CalibrationWindow.xaml" />

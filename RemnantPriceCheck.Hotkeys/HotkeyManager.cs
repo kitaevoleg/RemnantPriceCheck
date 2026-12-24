@@ -15,6 +15,18 @@ public sealed class HotkeyManager : IDisposable
 	public const int IdDebug = 3;
 
 	public const int IdDismiss = 4;
+    public const int IdNewArea = 5;
+
+    public bool EnableAreaKey(bool enabled)
+    {
+        if (enabled && !_registered.Contains(IdNewArea))
+        {
+            if (!RegisterHotKey(_hwnd, IdNewArea, MOD_NOREPEAT, 118)) return false;
+            _registered.Add(IdNewArea);
+        }
+        if (!enabled && _registered.Remove(IdNewArea)) UnregisterHotKey(_hwnd,IdNewArea);
+        return true;
+    }
 
 	private const uint WM_HOTKEY = 786u;
 

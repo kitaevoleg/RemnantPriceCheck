@@ -5,6 +5,8 @@ namespace RemnantPriceCheck;
 
 public sealed class AppConfig
 {
+    public bool RumoursEnabled { get; set; }
+
 	public string LeagueName { get; set; } = "Conquerors of Wraeclast";
 
 	public string GameLanguageTag { get; set; } = "en-US";

@@ -106,6 +106,15 @@
           <CheckBox Name="OnlyFgChk" Content="Сканировать только когда окно Path of Exile 2 активно" Checked="UiOption_Changed" Unchecked="UiOption_Changed" />
           <CheckBox Name="TrackChk" Content="Следовать за окном игры при его перемещении" Checked="UiOption_Changed" Unchecked="UiOption_Changed" />
           <CheckBox Name="BracketQtyChk" Content="Считать число в скобках (N) в конце строки количеством стака" Checked="UiOption_Changed" Unchecked="UiOption_Changed" />
+          <CheckBox Name="RumoursChk" Content="Rumours · рейтинг слухов в Атласе (английский интерфейс игры)" Checked="UiOption_Changed" Unchecked="UiOption_Changed" />
+          <WrapPanel>
+            <Button Click="ShowIslands" Content="Справочник островов" />
+            <Button Click="NewArea" Content="Новая область (F7)" Margin="6,0"/>
+            <Button Name="RefreshRumours" Click="RefreshRumours_Click" Content="Обновить Rumours" />
+          </WrapPanel>
+          <WrapPanel>
+            <TextBlock Name="RumoursInfo" VerticalAlignment="Center" Margin="8,0" Text="Справочник работает офлайн" TextWrapping="Wrap" MaxWidth="340"/>
+          </WrapPanel>
           <CheckBox Name="DebugChk" Content="Режим отладки: рамки областей и распознанный текст (F3)" Checked="DebugChk_Changed" />
         </StackPanel>
       </GroupBox>

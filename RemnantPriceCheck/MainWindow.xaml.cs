@@ -67,21 +67,25 @@ public partial class MainWindow : Window, IComponentConnector
 		Loaded += (object _, RoutedEventArgs _) =>
 		{
 			_overlay.Show();
+            StartRumours();
 			_overlay.SyncBounds();
 			if (!_initialPriceFetchStarted)
 			{
 				_initialPriceFetchStarted = true;
-				InitPricesAsync();
+				_ = InitPricesAsync();
 			}
 		};
 		SourceInitialized += (object? _, EventArgs _) =>
 		{
 			_hotkeys = new HotkeyManager(this);
+            ConfigureAreaKey();
 			_hotkeys.HotkeyPressed += OnHotkey;
 		};
 		Closed += (object? _, EventArgs _) =>
 		{
 			_hotkeys?.Dispose();
+            _rumourStop.Cancel();
+            _rumourWindow?.Close();
 			_engine.Stop();
 			_prices.Dispose();
 			_overlay.Close();
@@ -116,6 +120,7 @@ public partial class MainWindow : Window, IComponentConnector
 		OnlyFgChk.IsChecked = _config.OnlyWhenGameForeground;
 		TrackChk.IsChecked = _config.TrackGameWindowPosition;
 		BracketQtyChk.IsChecked = _config.UseBracketCountAsQuantity;
+        RumoursChk.IsChecked = _config.RumoursEnabled;
 		DebugChk.IsChecked = _engine.DebugMode;
 		UpdateRegionInfo();
 		_uiReady = true;
@@ -235,6 +240,9 @@ public partial class MainWindow : Window, IComponentConnector
 	{
 		switch (id)
 		{
+        case HotkeyManager.IdNewArea:
+            if (_config.RumoursEnabled) ResetSurvey();
+            break;
 		case 1:
 			StartCalibration();
 			break;
@@ -448,6 +456,11 @@ public partial class MainWindow : Window, IComponentConnector
 			_config.OnlyWhenGameForeground = OnlyFgChk.IsChecked == true;
 			_config.TrackGameWindowPosition = TrackChk.IsChecked == true;
 			_config.UseBracketCountAsQuantity = BracketQtyChk.IsChecked == true;
+            bool wasEnabled = _config.RumoursEnabled;
+            _config.RumoursEnabled = RumoursChk.IsChecked == true;
+            if (wasEnabled && !_config.RumoursEnabled) ResetSurvey();
+            ConfigureAreaKey();
+            if (!_config.RumoursEnabled) _rumourWindow?.Hide();
 			_config.Save();
 		}
 	}
